@@ -10,8 +10,12 @@ jobs:
     name: 'QMK Userspace Build'
     uses: qmk/.github/.github/workflows/qmk_userspace_build.yml@main
     with:
-      qmk_repo: qmk/qmk_firmware
-      qmk_ref: master
+      # Temporary: the cheapino is not in qmk/qmk_firmware yet, so build against
+      # its designer's branch (official QMK plus the cheapino). Once
+      # https://github.com/qmk/qmk_firmware/pull/26568 is merged, switch back to
+      # `qmk/qmk_firmware` and `master`.
+      qmk_repo: tompi/qmk_firmware
+      qmk_ref: cheapino-qmk
 
   publish:
     name: 'QMK Userspace Publish'

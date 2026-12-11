@@ -1,7 +1,10 @@
 {
     "userspace_version": "1.1",
     "build_targets": [
-        ["crkbd", "sistrall"],
-        ["barepino", "default"]
+        ["cheapino/v2", "sistrall"],
+        ["crkbd/rev1", "sistrall"],
+        ["splitkb/kyria/rev2", "sistrall"],
+        ["peej/lumberjack", "sistrall"],
+        ["peej/lumberjack", "sistrall_macropad"]
     ]
 }
