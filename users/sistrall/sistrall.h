@@ -97,6 +97,8 @@ enum combos {
     LEFT_HALF_CURLY_BRACKET_OPEN,
     LEFT_HALF_LABK,
 
+    LEFT_HALF_TAB,
+
     RIGHT_HALF_TOGGLE_TAP_NUMBERS_LAYER,
     RIGHT_HALF_TOGGLE_TAP_NAVIGATION_LAYER,
 
@@ -109,6 +111,7 @@ enum combos {
 
 uint16_t COMBO_LEN = LAST_COMBO_POSITION_PLUS_ONE;
 
+const uint16_t PROGMEM left_half_tab[] = {LA_S, LG_T, COMBO_END};
 const uint16_t PROGMEM left_half_square_bracket_open[] = {LC_Z, LA_X, COMBO_END};
 const uint16_t PROGMEM left_half_curly_bracket_open[] = {LA_X, IT_C, COMBO_END};
 const uint16_t PROGMEM left_half_labk[] = {IT_C, IT_D, COMBO_END};
@@ -118,6 +121,7 @@ const uint16_t PROGMEM right_half_curly_bracket_close[] = {TD(TD_CQ), RA_DOT, CO
 const uint16_t PROGMEM right_half_rabk[] = {IT_H, TD(TD_CQ), COMBO_END};
 
 combo_t key_combos[] = {
+    COMBO(left_half_tab, KC_TAB),
     COMBO(left_half_square_bracket_open, IT_LBRC),
     COMBO(left_half_curly_bracket_open, IT_LCBR),
     COMBO(left_half_labk, IT_LABK),
@@ -138,10 +142,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [NUMBERS_LAYER] = SISTRALL_layout(
         _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,
-        _______,    IT_EXLM,    IT_DQUO,    IT_CIRC,    IT_DLR,     IT_PERC,    _______,    _______,    _______,    _______,    IT_EQL,     IT_7,       IT_8,       IT_9,       IT_0,       _______,
+        _______,    IT_EXLM,    IT_DQUO,    IT_CIRC,    IT_DLR,     IT_PERC,    _______,    _______,    _______,    _______,    IT_EQL,     IT_7,       IT_8,       IT_9,       IT_EQL,     _______,
         _______,    IT_QUES,    IT_QUOT,    IT_SECT,    IT_EURO,    IT_PIPE,    _______,    _______,    _______,    _______,    IT_ASTR,    IT_4,       IT_5,       IT_6,       IT_PLUS,    _______,
-        _______,    IT_DGRV,    IT_ACUT,    IT_CIRC,    IT_AMPR,    IT_BSLS,    _______,    _______,    _______,    _______,    IT_SLSH,    IT_1,       IT_2,       IT_3,       IT_MINS,    _______,
-        _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______
+        _______,    IT_DGRV,    IT_ACUT,    IT_CIRC,    IT_AMPR,    IT_BSLS,    _______,    _______,    _______,    _______,    IT_0,       IT_1,       IT_2,       IT_3,       _______,    _______,
+        _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    _______,    RA_DOT,     _______,    _______,    _______,    _______,    _______
     ),
 
     [SYMBOLS_LAYER] = SISTRALL_layout(
