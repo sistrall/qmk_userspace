@@ -1,59 +1,129 @@
-# QMK Userspace
+# sistrall's QMK keymaps
 
-This is a template repository which allows for an external set of QMK keymaps to be defined and compiled. This is useful for users who want to maintain their own keymaps without having to fork the [main QMK repository](https://github.com/qmk/qmk_firmware). You must still fork the main QMK repository if writing firmware for a *new* keyboard.
+One keyboard layout, shared across all my keyboards, built with
+[QMK](https://qmk.fm). This repository is a
+[QMK external userspace](https://docs.qmk.fm/newbs_external_userspace): it
+holds only my keymaps, and is compiled against the official QMK firmware.
 
-## Howto configure your build targets
+The layout is Colemak-DH with home row mods, made for macOS set to the
+**Italian** input source.
 
-1. Run the normal `qmk setup` procedure if you haven't already done so -- see [QMK Docs](https://docs.qmk.fm/#/newbs) for details.
-1. Fork this repository
-1. Clone your fork to your local machine
-1. Enable userspace in QMK config using `qmk config user.overlay_dir="$(realpath qmk_userspace)"`
-1. Add a new keymap for your board using `qmk new-keymap`
-    * This will create a new keymap in the `keyboards` directory, in the same location that would normally be used in the main QMK repository. For example, if you wanted to add a keymap for the Planck, it will be created in `keyboards/planck/keymaps/<your keymap name>`
-    * You can also create a new keymap using `qmk new-keymap -kb <your_keyboard> -km <your_keymap>`
-    * Alternatively, add your keymap manually by placing it in the location specified above.
-    * `layouts/<layout name>/<your keymap name>/keymap.*` is also supported if you prefer the layout system
-1. Add your keymap(s) to the build by running `qmk userspace-add -kb <your_keyboard> -km <your_keymap>`
-    * This will automatically update your `qmk.json` file
-    * Corresponding `qmk userspace-remove -kb <your_keyboard> -km <your_keymap>` will delete it
-    * Listing the build targets can be done with `qmk userspace-list`
-1. Commit your changes
+## Keyboards
 
-## Howto build with GitHub
+| Keyboard | Build target | Firmware file |
+|---|---|---|
+| [Cheapino v2](https://github.com/tompi/cheapino) | `cheapino/v2:sistrall` | `cheapino_v2_sistrall.uf2` |
+| [Corne](https://github.com/foostan/crkbd) (rev1) | `crkbd/rev1:sistrall` | `crkbd_rev1_sistrall.hex` |
+| [Kyria](https://splitkb.com) (rev2) | `splitkb/kyria/rev2:sistrall` | `splitkb_kyria_rev2_base_sistrall.hex` |
+| [Lumberjack](https://github.com/peej/lumberjack-keyboard) | `peej/lumberjack:sistrall` | `peej_lumberjack_sistrall.hex` |
+| Lumberjack, as a macropad | `peej/lumberjack:sistrall_macropad` | `peej_lumberjack_sistrall_macropad.hex` |
 
-1. In the GitHub Actions tab, enable workflows
-1. Push your changes above to your forked GitHub repository
-1. Look at the GitHub Actions for a new actions run
-1. Wait for the actions run to complete
-1. Inspect the Releases tab on your repository for the latest firmware build
+## The layout
 
-## Howto build locally
+The 36 keys every board has in common. Letters under a key are what it does
+when held.
 
-1. Run the normal `qmk setup` procedure if you haven't already done so -- see [QMK Docs](https://docs.qmk.fm/#/newbs) for details.
-1. Fork this repository
-1. Clone your fork to your local machine
-1. `cd` into this repository's clone directory
-1. Set global userspace path: `qmk config user.overlay_dir="$(realpath .)"` -- you MUST be located in the cloned userspace location for this to work correctly
-    * This will be automatically detected if you've `cd`ed into your userspace repository, but the above makes your userspace available regardless of your shell location.
-1. Compile normally: `qmk compile -kb your_keyboard -km your_keymap` or `make your_keyboard:your_keymap`
-
-Alternatively, if you configured your build targets above, you can use `qmk userspace-compile` to build all of your userspace targets at once.
-
-## Extra info
-
-If you wish to point GitHub actions to a different repository, a different branch, or even a different keymap name, you can modify `.github/workflows/build_binaries.yml` to suit your needs.
-
-To override the `build` job, you can change the following parameters to use a different QMK repository or branch:
 ```
-    with:
-      qmk_repo: qmk/qmk_firmware
-      qmk_ref: master
+Base
+  Q     W     F     P     B           J     L     U     Y     /
+  A     R     S     T     G           M     N     E     I     O
+ shift ctrl  alt   cmd                     cmd   alt   ctrl  shift
+  Z     X     C     D     V           K     H     ,     .     -
+ ctrl  alt                                       (')   alt   ctrl
+
+              Esc   Space  Tab        Bksp  Enter  Cmd
+              cmd   SYM    NUM        NAV
 ```
 
-If you wish to manually manage `qmk_firmware` using git within the userspace repository, you can add `qmk_firmware` as a submodule in the userspace directory instead. GitHub Actions will automatically use the submodule at the pinned revision if it exists, otherwise it will use the default latest revision of `qmk_firmware` from the main repository.
+Tapping `,` twice types `'`.
 
-This can also be used to control which fork is used, though only upstream `qmk_firmware` will have support for external userspace until other manufacturers update their forks.
+```
+NUM (hold Tab)                        NAV (hold Backspace)
+  !  "  ^  $  %      =  7  8  9  =                 PgUp Home  ↑   End
+  ?  '  §  €  |      *  4  5  6  +                 PgDn  ←    ↓   →
+  `  ´  ^  &  \      0  1  2  3  -
+                           thumb: .
+```
 
-1. (First time only) `git submodule add https://github.com/qmk/qmk_firmware.git`
-1. (To update) `git submodule update --init --recursive`
-1. Commit your changes to your userspace repository
+`SYM` (hold Space) brings the outer-column keys of the bigger boards within
+reach on the small ones: Tab on `Q`, `@` on `A`, `#` on `O`, Backspace on `/`,
+and Shift on `Z` and `-` (tapped, they type `(` and `)`).
+
+Combos, pressing two neighbouring keys together:
+
+| Keys | Result | Keys | Result |
+|---|---|---|---|
+| `S` + `T` | Tab | | |
+| `Z` + `X` | `[` | `.` + `-` | `]` |
+| `X` + `C` | `{` | `,` + `.` | `}` |
+| `C` + `D` | `<` | `H` + `,` | `>` |
+
+The Kyria and the Lumberjack add the outer columns (Tab, `@`, `#`, Shift) and a
+few more thumb keys; the Lumberjack also has a number row. On the Cheapino the
+encoder changes the volume, pages up and down while `NUM` or `SYM` is held, and
+undoes/redoes while `NAV` is held; clicking it is play/pause.
+
+The source of truth is [`users/sistrall/sistrall.h`](users/sistrall/sistrall.h).
+
+## Getting the firmware
+
+Every push is compiled by GitHub Actions, and the resulting files are attached
+to the [latest release](https://github.com/sistrall/qmk_userspace/releases/latest). Download the file for your
+keyboard from the table above and flash it:
+
+- **Cheapino**: hold the BOOT button on the RP2040-Zero while plugging it in,
+  then copy the `.uf2` file onto the drive that appears.
+- **The others**: use [QMK Toolbox](https://github.com/qmk/qmk_toolbox) or
+  `qmk flash`.
+
+## Building it yourself
+
+You need a copy of the QMK firmware next to this repository. Until the Cheapino
+is merged into official QMK
+([qmk/qmk_firmware#26568](https://github.com/qmk/qmk_firmware/pull/26568)), use
+its designer's branch, which is official QMK plus the Cheapino:
+
+```sh
+git clone https://github.com/sistrall/qmk_userspace.git
+git clone --recurse-submodules -b cheapino-qmk https://github.com/tompi/qmk_firmware.git
+```
+
+With [QMK installed](https://docs.qmk.fm/newbs_getting_started):
+
+```sh
+qmk config user.qmk_home="$(realpath qmk_firmware)"
+qmk config user.overlay_dir="$(realpath qmk_userspace)"
+
+qmk compile -kb cheapino/v2 -km sistrall   # one keyboard
+qmk userspace-compile                      # everything listed in qmk.json
+```
+
+Without installing anything but Docker or Podman, from inside `qmk_firmware`:
+
+```sh
+SKIP_FLASHING_SUPPORT=1 QMK_USERSPACE="$(realpath ../qmk_userspace)" \
+  util/docker_build.sh cheapino/v2:sistrall
+```
+
+## How it is organised
+
+```
+users/sistrall/              the layout: layers, combos, tap dance
+keyboards/<keyboard>/keymaps/sistrall/
+                             per keyboard: how the layout maps onto its keys,
+                             plus anything specific to it (LEDs, OLED, encoder)
+qmk.json                     the list of firmwares to build
+.github/workflows/           the build that publishes the release
+```
+
+Each keyboard's `config.h` defines a `SISTRALL_layout` macro that picks, out of
+a shared 5×16 grid, the keys that keyboard actually has. To make your own
+variant, fork this repository, rename the `sistrall` folders, and add your
+targets with `qmk userspace-add`.
+
+`keyboards/barepino` is the keymap for my earlier trimmed-down Cheapino
+firmware. It is kept for reference and is not built here.
+
+## License
+
+GPL-2.0-or-later, like QMK itself. See [LICENSE](LICENSE).
