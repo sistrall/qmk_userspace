@@ -26,6 +26,8 @@
     #define RGBLIGHT_EFFECT_BREATHING
 
     #define RGBLIGHT_DEFAULT_MODE RGBLIGHT_MODE_BREATHING
+    // Some keyboards already set a default hue: mine wins.
+    #undef RGBLIGHT_DEFAULT_HUE
     #define RGBLIGHT_DEFAULT_HUE 148
 #endif
 
